@@ -78,6 +78,9 @@
 	"optionMultigrabCrabPotsInRangeName": "拡張範囲のカニかご全て取る",
 	"optionMultigrabCrabPotsInRangeTooltip": "カニかごを取る時、「置物の置く範囲」内のカニかごも取る。大体勧めないが、遠くに置いてしまったカニかごは取り戻せる。",
 	
+	"optionActionButtonRangedPlaceName": "アクションキーでも拡張範囲で置く",
+	"optionActionButtonRangedPlaceTooltip": "オン時にアクションキーで置物を置くと、プレイヤーの前じゃなくてカーソル位置に置く（範囲まで）。（ツールキーはどのみちでもカーソル位置を使うが、「アイテムを収納」設定がオンなら、あるアイテムは収納します。）",
+	
 	"optionOnClickOnlyName": "範囲設定はクリック時のみ",
 	"optionOnClickOnlyTooltip": "オン時、カスタム範囲設定はクリックのみで有効。オフ時、どんなどうぐ使用ボタンでも有効。",
 }

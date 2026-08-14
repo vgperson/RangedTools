@@ -78,6 +78,9 @@
 	"optionMultigrabCrabPotsInRangeName": "一键收取范围内蟹笼",
 	"optionMultigrabCrabPotsInRangeTooltip": "对蟹笼操作时，自动处理物品放置范围内的所有蟹笼。不推荐开启，但可拯救放置过远的蟹笼。",
 	
+	"optionActionButtonRangedPlaceName": "Action Button Place at Range", // TODO
+	"optionActionButtonRangedPlaceTooltip": "If enabled, the Action Button places objects at mouse position (within range) instead of next to the player. (The Tool Button places at mouse position either way, but if Item Stowing is on, for certain items it stows instead.)", // TODO
+	
 	"optionOnClickOnlyName": "仅点击时启用扩展范围",
 	"optionOnClickOnlyTooltip": "若启用，扩展范围仅在使用工具点击时生效。若禁用，所有工具操作均适用扩展范围。"
 }

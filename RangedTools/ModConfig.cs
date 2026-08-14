@@ -28,6 +28,7 @@
         public bool AttacksIgnoreObstacles { get; set; } = false;
         public bool DontCutGrassPastNormalRange { get; set; } = false;
         public bool MultigrabCrabPotsInRange { get; set; } = false;
+        public bool ActionButtonPlacesAtRange { get; set; } = true;
         public bool CustomRangeOnClickOnly { get; set; } = true;
     }
 }

@@ -78,6 +78,9 @@
 	"optionMultigrabCrabPotsInRangeName": "Multigrab Crab Pots In Range", // TODO
 	"optionMultigrabCrabPotsInRangeTooltip": "When acting on a Crab Pot, acts upon all pots within Object Place Range. Not recommended, but can rescue pots placed too far out.", // TODO
 	
+	"optionActionButtonRangedPlaceName": "Action Button Place at Range", // TODO
+	"optionActionButtonRangedPlaceTooltip": "If enabled, the Action Button places objects at mouse position (within range) instead of next to the player. (The Tool Button places at mouse position either way, but if Item Stowing is on, for certain items it stows instead.)", // TODO
+	
 	"optionOnClickOnlyName": "Користувацька дальність при натисканні",
 	"optionOnClickOnlyTooltip": "Якщо ввімкнено, розширені дальності застосовуються лише під час використання інструментів за допомогою натискання. Якщо вимкнено, вони застосовуватимуться для всіх типів використання інструментів.",
 }

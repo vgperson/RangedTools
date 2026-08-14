@@ -78,6 +78,9 @@
 	"optionMultigrabCrabPotsInRangeName": "Multigrab Crab Pots In Range",
 	"optionMultigrabCrabPotsInRangeTooltip": "When acting on a Crab Pot, acts upon all pots within Object Place Range. Not recommended, but can rescue pots placed too far out.",
 	
+	"optionActionButtonRangedPlaceName": "Action Button Place at Range",
+	"optionActionButtonRangedPlaceTooltip": "If enabled, the Action Button places objects at mouse position (within range) instead of next to the player. (The Tool Button places at mouse position either way, but if Item Stowing is on, for certain items it stows instead.)",
+	
 	"optionOnClickOnlyName": "Custom Range on Click Only",
 	"optionOnClickOnlyTooltip": "If enabled, extended ranges only apply when using tools by clicking. If disabled, they will apply for all forms of tool use.",
 }

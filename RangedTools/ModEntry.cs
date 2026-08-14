@@ -29,7 +29,7 @@ namespace RangedTools
         
         public static bool disableToolLocationOverride = false;
         public static int tileRadiusOverride = 0;
-        public static bool mouseFacingOverride = false;
+        public static bool preventToolMouseFacing = false;
         
         public static bool preventDraw = false;
         public static Texture2D preventDrawTexture;
@@ -72,6 +72,9 @@ namespace RangedTools
                 patchPrefix(harmonyInstance, typeof(Game1), nameof(Game1.pressUseToolButton),
                             typeof(ModEntry), nameof(ModEntry.Prefix_pressUseToolButton));
                 
+                patchPostfix(harmonyInstance, typeof(Game1), nameof(Game1.pressUseToolButton),
+                             typeof(ModEntry), nameof(ModEntry.Postfix_pressUseToolButton));
+                
                 patchPrefix(harmonyInstance, typeof(Character), nameof(Character.getGeneralDirectionTowards),
                             typeof(ModEntry), nameof(ModEntry.Prefix_getGeneralDirectionTowards));
                 
@@ -99,6 +102,9 @@ namespace RangedTools
                 
                 patchPrefix(harmonyInstance, typeof(Utility), nameof(Utility.tileWithinRadiusOfPlayer),
                             typeof(ModEntry), nameof(ModEntry.Prefix_tileWithinRadiusOfPlayer));
+                
+                patchPrefix(harmonyInstance, typeof(Utility), nameof(Utility.tryToPlaceItem),
+                            typeof(ModEntry), nameof(ModEntry.Prefix_tryToPlaceItem));
                 
                 patchPostfix(harmonyInstance, typeof(MeleeWeapon), nameof(MeleeWeapon.getAreaOfEffect),
                              typeof(ModEntry), nameof(ModEntry.Postfix_getAreaOfEffect));
@@ -426,6 +432,14 @@ namespace RangedTools
                 
                 configMenu.AddBoolOption(
                     mod: ModManifest,
+                    name: () => str.Get("optionActionButtonRangedPlaceName"),
+                    tooltip: () => str.Get("optionActionButtonRangedPlaceTooltip"),
+                    getValue: () => Config.ActionButtonPlacesAtRange,
+                    setValue: value => Config.ActionButtonPlacesAtRange = value
+                );
+                
+                configMenu.AddBoolOption(
+                    mod: ModManifest,
                     name: () => str.Get("optionOnClickOnlyName"),
                     tooltip: () => str.Get("optionOnClickOnlyTooltip"),
                     getValue: () => Config.CustomRangeOnClickOnly,
@@ -635,22 +649,31 @@ namespace RangedTools
         }
         
         /// <summary>Prefix to Character.GetToolLocation function that overrides it with click location.</summary>
+        /// <param name="__instance">The instance of the Character.</param>
         /// <param name="__result">The result of the function.</param>
-        public static bool Prefix_GetToolLocation(ref Vector2 __result)
+        public static bool Prefix_GetToolLocation(Character __instance, ref Vector2 __result)
         {
-            // If tool has been charged and ranged charge option is not enabled, disable override.
-            if (Game1.player != null && Game1.player.toolPower.Value > 0 && !Config.AllowRangedChargeEffects)
+            try
             {
-                specialClickActive = false;
+                // If tool has been charged and ranged charge option is not enabled, disable override.
+                if (Game1.player != null && Game1.player.toolPower.Value > 0 && !Config.AllowRangedChargeEffects)
+                {
+                    specialClickActive = false;
+                    return true; // Go to original function
+                }
+                
+                if (specialClickActive && !specialClickLocation.Equals(Vector2.Zero) && !disableToolLocationOverride)
+                {
+                    __result = specialClickLocation;
+                    return false; // Don't do original function anymore
+                }
                 return true; // Go to original function
             }
-            
-            if (specialClickActive && !specialClickLocation.Equals(Vector2.Zero) && !disableToolLocationOverride)
+            catch (Exception ex)
             {
-                __result = specialClickLocation;
-                return false; // Don't do original function anymore
+                Log("Error in GetToolLocation: " + ex.Message + Environment.NewLine + ex.StackTrace);
+                return true; // Go to original function
             }
-            return true; // Go to original function
         }
         
         /// <summary>Rewrite of Utility.isWithinTileWithLeeway that returns true if within object/seed custom range.</summary>
@@ -699,7 +722,8 @@ namespace RangedTools
             }
         }
         
-        /// <summary>Turns player to face mouse if Tool Button is being held. If not desired, set override to keep direction.</summary>
+        /// <summary>Turns player to face mouse if Tool Button is being held.
+        /// If not desired, set overrides to keep direction and/or force targeting ahead of player instead of mouse.</summary>
         public static bool Prefix_pressUseToolButton()
         {
             try
@@ -707,12 +731,14 @@ namespace RangedTools
                 if (Game1.player == null) // Go to original function
                     return true;
                 
-                mouseFacingOverride = false;
+                preventToolMouseFacing = false;
+                
+                // If clicking at range, explicitly turn to face the click location if appropriate Turn Toward Click option is on.
                 if (specialClickActive && !specialClickLocation.Equals(Vector2.Zero)
                  && holdingToolButton(true) && shouldToolTurnToFace(Game1.player.CurrentTool, true))
                     Game1.player.faceGeneralDirection(specialClickLocation);
-                else
-                    mouseFacingOverride = true;
+                else // Otherwise, prevent the game code from turning you.
+                    preventToolMouseFacing = true;
                 
                 return true; // Go to original function
             }
@@ -723,6 +749,12 @@ namespace RangedTools
             }
         }
         
+        /// <summary>Always cancel overrides at end of Tool Button function.</summary>
+        public static void Postfix_pressUseToolButton()
+        {
+            preventToolMouseFacing = false;
+        }
+        
         /// <summary>When override is set by pressUseToolButton, return current direction so it doesn't change.</summary>
         /// <param name="__instance">The instance of the Character.</param>
         /// <param name="__result">The returned direction.</param>
@@ -730,10 +762,9 @@ namespace RangedTools
         {
             try
             {
-                if (mouseFacingOverride)
+                if (preventToolMouseFacing)
                 {
                     __result = __instance.FacingDirection;
-                    mouseFacingOverride = false;
                     return false; // Don't do original function anymore
                 }
                 
@@ -985,6 +1016,58 @@ namespace RangedTools
             catch (Exception ex)
             {
                 Log("Error in tileWithinRadiusOfPlayer: " + ex.Message + Environment.NewLine + ex.StackTrace);
+                return true; // Go to original function
+            }
+        }
+        
+        /// <summary>Prefix to Utility.tryToPlaceItem which makes it use mouse location for placing objects with Action Button if enabled.</summary>
+        /// <param name="__result">Whether the item can be placed.</param>
+        /// <param name="location">The current GameLocation.</param>
+        /// <param name="item">The item being placed.</param>
+        /// <param name="x">Target X position.</param>
+        /// <param name="y">Target Y position.</param>
+        public static bool Prefix_tryToPlaceItem(ref bool __result, GameLocation location, StardewValley.Object item, int x, int y)
+        {
+            try
+            {
+                // Don't proceed if ranged placement with Action Button is disabled, or if using default Object Place Range.
+                if (!Config.ActionButtonPlacesAtRange || Config.ObjectPlaceRange == 1)
+                    return true; // Go to original function
+                
+                // Change target coordinates to mouse position (in world coordinates).
+                x = (int)myInput.GetCursorPosition().AbsolutePixels.X;
+                y = (int)myInput.GetCursorPosition().AbsolutePixels.Y;
+                
+                // Don't proceed if the mouse coordinates are outside of Object Place Range.
+                if (Config.ObjectPlaceRange != -1 && !Utility.withinRadiusOfPlayer(x, y, Config.ObjectPlaceRange, Game1.player))
+                    return false; // Don't do original function anymore - better to not place at all
+                
+                if (Utility.playerCanPlaceItemHere(location, (Item)item, x, y, Game1.player))
+                {
+                    if (item is StardewValley.Objects.Furniture)
+                      Game1.player.ActiveObject = (StardewValley.Object)null;
+                    if (item.placementAction(location, x, y, Game1.player))
+                        Game1.player.reduceActiveItemByOne();
+                    else
+                    {
+                        switch (item)
+                        {
+                            case StardewValley.Objects.Furniture furniture:
+                                Game1.player.ActiveObject = (StardewValley.Object)furniture;
+                                break;
+                            case StardewValley.Objects.Wallpaper _:
+                                __result = false;
+                                return false; // Don't do original function anymore
+                        }
+                    }
+                    __result = true;
+                }
+                
+                return false; // Don't do original function anymore
+            }
+            catch (Exception ex)
+            {
+                Log("Error in tryToPlaceItem: " + ex.Message + Environment.NewLine + ex.StackTrace);
                 return true; // Go to original function
             }
         }
