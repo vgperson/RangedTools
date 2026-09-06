@@ -65,11 +65,17 @@ Affects how the Tool Hit Location display is determined (only when that game opt
 
 **2 (combination):** Indicates both of the above. May be desirable to know what will be targeted should the cursor go beyond the custom range.
 
-**UseHalfTilePositions (true or false)**
+**UseHalfTilePositions (0, 1, or 2)**
 
-Enabled (true) by default, this changes range calculations to feel more equal on all sides no matter where you're standing, rather than feeling lopsided when standing "between" tile units.
+Enabled in all cases (2) by default, this changes range calculations to feel more equal on all sides no matter where you're standing, rather than feeling lopsided when standing "between" tile units.
 
 Specifically, it rounds the player's position for calculation to the nearest half-tile (rather than just rounding down to a whole tile), then determines what tiles are within reach based on that. For instance, if the current tool has a range of 2 and you're horzontally positioned between two whole tile units, your horizontal range will effectively become "2.5" on both sides - the 2 tiles left of the left tile you're standing on, and the 2 tiles right of the right tile you're standing on.
+
+**0 (off):** Never use half-tile positions.
+
+**1 (2+ range only):** Only use half-tile positions for tools with a non-default range (higher than 1).
+
+**2 (always, default):** Always use half-tile positions.
 
 **AllowRangedChargeEffects (true or false)**
 
