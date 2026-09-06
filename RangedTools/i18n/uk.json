@@ -64,7 +64,11 @@
 	"locationLogicCombined": "Комбінація",
 	
 	"optionHalfTilePositionsName": "Використовування позиції напівплитки",
-	"optionHalfTilePositionsTooltip": "Змінює розрахунок дальності таким чином, що коли гравець стоїть \"між\" блоками клітинок, дальність відчувається рівнішою з усіх боків.",
+	"optionHalfTilePositionsTooltip": "Змінює розрахунок дальності таким чином, що коли гравець стоїть \"між\" блоками клітинок, дальність відчувається рівнішою з усіх боків.", // TODO: updated description
+	
+	"halfTilePositionsOff": "Off", // TODO
+	"halfTilePositionsExtraRange": "2+ Range Only", // TODO
+	"halfTilePositionsAlways": "Always (default)", // TODO
 	
 	"optionAllowRangedChargeName": "Дозволити розширення дальностей",
 	"optionAllowRangedChargeTooltip": "Дозволяє розширювати дальності дії інструмента, які виникатимуть із позиції курсора, а не від гравця.",

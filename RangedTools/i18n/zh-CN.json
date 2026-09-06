@@ -64,7 +64,11 @@
 	"locationLogicCombined": "混合模式",
 	
 	"optionHalfTilePositionsName": "使用半格精度",
-	"optionHalfTilePositionsTooltip": "优化范围计算，当玩家站在两格之间时，各方向范围判定更均衡。",
+	"optionHalfTilePositionsTooltip": "优化范围计算，当玩家站在两格之间时，各方向范围判定更均衡。", // TODO: updated description
+	
+	"halfTilePositionsOff": "Off", // TODO
+	"halfTilePositionsExtraRange": "2+ Range Only", // TODO
+	"halfTilePositionsAlways": "Always (default)", // TODO
 	
 	"optionAllowRangedChargeName": "允许远程蓄力特效",
 	"optionAllowRangedChargeTooltip": "允许在扩展范围内进行蓄力操作，蓄力效果将从光标位置触发而非玩家位置。",

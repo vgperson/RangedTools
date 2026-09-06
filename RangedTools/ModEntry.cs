@@ -390,12 +390,22 @@ namespace RangedTools
                     }
                 );
                 
-                configMenu.AddBoolOption(
+                configMenu.AddTextOption(
                     mod: ModManifest,
                     name: () => str.Get("optionHalfTilePositionsName"),
                     tooltip: () => str.Get("optionHalfTilePositionsTooltip"),
-                    getValue: () => Config.UseHalfTilePositions,
-                    setValue: value => Config.UseHalfTilePositions = value
+                    getValue: () => Config.HalfTilePositionsType.ToString(),
+                    setValue: value => Config.HalfTilePositionsType = int.Parse(value),
+                    allowedValues: new string[] { "0", "1", "2" },
+                    formatAllowedValue: value =>
+                    {
+                        switch (value)
+                        {
+                            case "0": return str.Get("halfTilePositionsOff");
+                            case "1": return str.Get("halfTilePositionsExtraRange");
+                            case "2": default: return str.Get("halfTilePositionsAlways");
+                        }
+                    }
                 );
                 
                 configMenu.AddBoolOption(
@@ -474,7 +484,11 @@ namespace RangedTools
                 // Tool Button was pressed; required to be mouse button if that setting is enabled.
                 if (e.Button.IsUseToolButton() && (withClick || !Config.CustomRangeOnClickOnly))
                 {
+                    if (!knownToolButtons.Contains(e.Button)) // Keep a list of Tool Buttons (accounting for click-only option)
+                        knownToolButtons.Add(e.Button);
+                    
                     Farmer player = Game1.player;
+                    
                     if (player != null && player.CurrentTool != null && !player.UsingTool) // Have a tool selected, not in the middle of using it
                     {
                         Vector2 mousePosition = e.Cursor.AbsolutePixels;
@@ -483,15 +497,20 @@ namespace RangedTools
                         if (withClick && shouldToolTurnToFace(player.CurrentTool))
                             player.faceGeneralDirection(mousePosition);
                         
+                        // Don't activate special click if range settings that apply for this tool are all default.
+                        bool nonDefault = getCustomRange(player.CurrentTool) != 1 // Non-default range
+                                       || getPlayerTileSetting(player.CurrentTool) // Enabled using on player tile
+                                       || Config.HalfTilePositionsType == 2; // Half-tile calculation enabled in all cases
+                        
+                        if (!nonDefault)
+                            return;
+                        
                         // Begin tool location override, setting it to current mouse position if in range.
                         specialClickActive = true;
                         if (positionValidForExtendedRange(player, mousePosition))
                             specialClickLocation = mousePosition;
                         else
                             specialClickLocation = Vector2.Zero;
-                        
-                        if (!knownToolButtons.Contains(e.Button)) // Keep a list of Tool Buttons (accounting for click-only option)
-                            knownToolButtons.Add(e.Button);
                     }
                 }
             }
@@ -944,7 +963,8 @@ namespace RangedTools
                     tileRadius = tileRadiusOverride;
                 
                 Point point = new Point(x / 64, y / 64);
-                if (!Config.UseHalfTilePositions) // Standard method: Round player's position down to nearest tile
+                if (Config.HalfTilePositionsType == 0
+                 || (Config.HalfTilePositionsType == 1 && getCustomRange(f.CurrentTool) == 1)) // Standard method: Round player's position down to nearest tile
                 {
                     Vector2 tileLocation = f.Tile;
                     __result = (double)Math.Abs((float)point.X - tileLocation.X) <= (double)tileRadius && (double)Math.Abs((float)point.Y - tileLocation.Y) <= (double)tileRadius;
@@ -992,7 +1012,8 @@ namespace RangedTools
                     tileRadius = tileRadiusOverride;
                 
                 Point point = new Point(xTile, yTile);
-                if (!Config.UseHalfTilePositions) // Standard method: Round player's position down to nearest tile
+                if (Config.HalfTilePositionsType == 0
+                 || (Config.HalfTilePositionsType == 1 && getCustomRange(f.CurrentTool) == 1)) // Standard method: Round player's position down to nearest tile
                 {
                     Vector2 tileLocation = f.Tile;
                     __result = (double)Math.Abs((float)point.X - tileLocation.X) <= (double)tileRadius && (double)Math.Abs((float)point.Y - tileLocation.Y) <= (double)tileRadius;

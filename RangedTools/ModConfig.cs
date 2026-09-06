@@ -22,8 +22,7 @@
         public bool WeaponAlwaysFaceClick { get; set; } = true;
         
         public int ToolHitLocationDisplay { get; set; } = 1;
-        
-        public bool UseHalfTilePositions { get; set; } = true;
+        public int HalfTilePositionsType { get; set; } = 2;
         public bool AllowRangedChargeEffects { get; set; } = false;
         public bool AttacksIgnoreObstacles { get; set; } = false;
         public bool DontCutGrassPastNormalRange { get; set; } = false;

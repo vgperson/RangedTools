@@ -1,7 +1,7 @@
 ﻿{
   "Name": "Ranged Tools",
   "Author": "vgperson",
-  "Version": "1.6.4",
+  "Version": "1.6.5",
   "Description": "Allows customization of the range tools can be used at with mouse clicks.",
   "UniqueID": "vgperson.RangedTools",
   "EntryDll": "RangedTools.dll",

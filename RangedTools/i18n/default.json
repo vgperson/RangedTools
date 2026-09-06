@@ -64,7 +64,11 @@
 	"locationLogicCombined": "Combination",
 	
 	"optionHalfTilePositionsName": "Use Half-Tile Positions",
-	"optionHalfTilePositionsTooltip": "Alters range calculation so that when player is standing \"between\" tile units, range feels more equal on all sides.",
+	"optionHalfTilePositionsTooltip": "Alters range calculation so that when player is standing \"between\" tile units, range feels more equal on all sides. 2+ Range Only enables this only for ranges that are non-default (greater than 1).",
+	
+	"halfTilePositionsOff": "Off",
+	"halfTilePositionsExtraRange": "2+ Range Only",
+	"halfTilePositionsAlways": "Always (default)",
 	
 	"optionAllowRangedChargeName": "Allow Ranged Charge Effects",
 	"optionAllowRangedChargeTooltip": "Allows charged tool actions at extended ranges, which will originate from the cursor position instead of the player.",
