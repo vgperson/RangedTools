@@ -29,5 +29,6 @@
         public bool MultigrabCrabPotsInRange { get; set; } = false;
         public bool ActionButtonPlacesAtRange { get; set; } = true;
         public bool CustomRangeOnClickOnly { get; set; } = true;
+        public bool CustomRangeNeverOnGamepad { get; set; } = true;
     }
 }

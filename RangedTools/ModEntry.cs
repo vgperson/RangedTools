@@ -455,6 +455,14 @@ namespace RangedTools
                     getValue: () => Config.CustomRangeOnClickOnly,
                     setValue: value => Config.CustomRangeOnClickOnly = value
                 );
+                
+                configMenu.AddBoolOption(
+                    mod: ModManifest,
+                    name: () => str.Get("optionNeverOnGamepadName"),
+                    tooltip: () => str.Get("optionNeverOnGamepadTooltip"),
+                    getValue: () => Config.CustomRangeNeverOnGamepad,
+                    setValue: value => Config.CustomRangeNeverOnGamepad = value
+                );
             }
             catch (Exception ex)
             {
@@ -478,6 +486,12 @@ namespace RangedTools
                 
                 if (!isAppropriateTimeToUseTool()) // Tools not allowed in various circumstances
                     return;
+                
+                if (Config.CustomRangeNeverOnGamepad) // If gamepad inputs are to be ignored, check if it's a gamepad input
+                {
+                    if (e.Button.TryGetController(out Buttons button)) // Exit if pressed button is a controller button
+                        return;
+                }
                 
                 bool withClick = e.Button.ToString().Contains("Mouse");
                 
@@ -568,15 +582,28 @@ namespace RangedTools
             return false;
         }
         
-        /// <summary>Returns whether a known Tool Button is still being held.</summary>
+        /// <summary>Returns whether a known, appropriate Tool Button is still being held.</summary>
         /// <param name="clickOnly">Whether to only check for mouse Tool Buttons.</param>
         public static bool holdingToolButton(bool clickOnly = false)
         {
-            foreach (SButton button in knownToolButtons)
-                if (myInput.IsDown(button)
-                 && (!clickOnly || button.ToString().Contains("Mouse"))
-                 && button.IsUseToolButton()) // Double-check in case it changed
+            foreach (SButton button in knownToolButtons) // Check each tool button individually until at least one is found
+            {
+                if (!myInput.IsDown(button)) // If button is not currently being held, don't consider it further
+                    continue;
+                
+                if (Config.CustomRangeNeverOnGamepad) // If gamepad inputs are to be ignored, check if it's a gamepad input
+                {
+                    if (button.TryGetController(out Buttons gamepadButton)) // Skip if it's a controller button
+                        continue;
+                }
+                
+                if ((Config.CustomRangeOnClickOnly || clickOnly) // Either setting is for only clicks, or function was called specifically for clicks
+                 && !button.ToString().Contains("Mouse")) // If the above is true and this isn't a mouse button, don't count it
+                    continue;
+                
+                if (button.IsUseToolButton()) // As long as this is still a tool button (controls weren't changed), can return true
                     return true;
+            }
             
             return false;
         }

@@ -86,5 +86,8 @@
 	"optionActionButtonRangedPlaceTooltip": "If enabled, the Action Button places objects at mouse position (within range) instead of next to the player. (The Tool Button places at mouse position either way, but if Item Stowing is on, for certain items it stows instead.)", // TODO
 	
 	"optionOnClickOnlyName": "仅点击时启用扩展范围",
-	"optionOnClickOnlyTooltip": "若启用，扩展范围仅在使用工具点击时生效。若禁用，所有工具操作均适用扩展范围。"
+	"optionOnClickOnlyTooltip": "若启用，扩展范围仅在使用工具点击时生效。若禁用，所有工具操作均适用扩展范围。",
+	
+	"optionNeverOnGamepadName": "Gamepad Always Normal", // TODO
+	"optionNeverOnGamepadTooltip": "If enabled, gamepad input always behaves as normal with no extended ranges. If disabled, gamepad input may activate extended ranges (if On Click Only is also disabled).", // TODO
 }

@@ -87,4 +87,7 @@
 	
 	"optionOnClickOnlyName": "範囲設定はクリック時のみ",
 	"optionOnClickOnlyTooltip": "オン時、カスタム範囲設定はクリックのみで有効。オフ時、どんなどうぐ使用ボタンでも有効。",
+	
+	"optionNeverOnGamepadName": "範囲設定はパッドではしない",
+	"optionNeverOnGamepadTooltip": "オン時、ゲームパッド操作では範囲設定を使わないようにする。オフ時、ゲームパッド操作でも範囲設定を使うようになる（「クリック時のみ」もオフになってる場合に）。",
 }

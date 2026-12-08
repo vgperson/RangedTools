@@ -87,4 +87,7 @@
 	
 	"optionOnClickOnlyName": "Користувацька дальність при натисканні",
 	"optionOnClickOnlyTooltip": "Якщо ввімкнено, розширені дальності застосовуються лише під час використання інструментів за допомогою натискання. Якщо вимкнено, вони застосовуватимуться для всіх типів використання інструментів.",
+	
+	"optionNeverOnGamepadName": "Gamepad Always Normal", // TODO
+	"optionNeverOnGamepadTooltip": "If enabled, gamepad input always behaves as normal with no extended ranges. If disabled, gamepad input may activate extended ranges (if On Click Only is also disabled).", // TODO
 }

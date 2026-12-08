@@ -87,4 +87,7 @@
 	
 	"optionOnClickOnlyName": "Custom Range on Click Only",
 	"optionOnClickOnlyTooltip": "If enabled, extended ranges only apply when using tools by clicking. If disabled, they will apply for all forms of tool use.",
+	
+	"optionNeverOnGamepadName": "Gamepad Always Normal",
+	"optionNeverOnGamepadTooltip": "If enabled, gamepad input always behaves as normal with no extended ranges. If disabled, gamepad input may activate extended ranges (if On Click Only is also disabled).",
 }
