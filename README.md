@@ -101,6 +101,10 @@ By default (true), pressing the "action" button with a placeable object will p
 
 By default (true), this mod only takes effect when pressing a "use tool" button that is a mouse button. If you want it to work even when pressing a keyboard or controller "use tool" button, set this option to false. This will cause it to try and target the current cursor position always, so it's not recommended if you aren't actively moving the mouse around.
 
+**CustomRangeNeverOnGamepad (true or false)**
+
+By default (true), gamepad input will behave as it normally does without taking extended ranges into account. If you want it to target the mouse cursor even when pressing a controller "use tool" button, set this option to false, and make sure CustomRangeOnClickOnly is false as well.
+
 ## Possible Mod Conflicts
 
 This mod affects a handful of functons, particularly the function that returns what tile a tool acts upon (for the sake of tool range), as well as two range-checking functions (for the sake of seed/object placement range). It also overrides drawing of the Tool Hit Location indicator in the player's draw function to follow the user setting. I aimed to make these as unobtrusive as I could.
